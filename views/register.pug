@@ -1,0 +1,31 @@
+extends layout
+
+block content
+    h2 Register
+
+    if error
+        p(style="color: red") #{error}
+
+    form(method="POST", action="/register")
+        div
+            label(for="username") Username:
+            input(type="text", name="username", id="username", required)
+
+        div
+            label(for="password") Password:
+            input(type="password", name="password", id="password", required)
+
+        div
+            label(for="confirmPassword") Confirm Password:
+            input(type="password", name="confirmPassword", id="confirmPassword", required)
+
+        div.checkbox-row
+            label(for="privacy") Private Account:
+            input(type="checkbox", name="privacy", id="privacy", value="on")
+
+        div
+            button(type="submit") Register
+
+    p
+        | Already have an account? 
+        a(href="/login") Sign in

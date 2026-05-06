@@ -1,0 +1,27 @@
+//- Logged out: Home, Login
+//- Logged in user: Home, Order Form, Statistics, Profile, Logout
+//- Admin: also show Services and Users
+
+header
+    .header-container
+        img.logo(src="/images/logo.svg")
+        h1 Weekend Movie Planner
+
+        if user
+            p Welcome #{user.username}
+
+    nav
+        if !user
+            a(href="/", class=(page==='home'?'active':'')) Home
+            a(href="/login", class=((page==='login'||page==='register')?'active':'')) Login
+        else
+            a(href="/", class=(page==='home'?'active':'')) Home
+            a(href="/order", class=(page==='order'?'active':'')) Order Form
+            a(href="/stats", class=(page==='stats'?'active':'')) Statistics
+
+            if user.admin
+                a(href="/services", class=(page==='services'?'active':'')) Services
+                a(href="/users", class=(page==='users'?'active':'')) Users
+
+            a(href=`/users/${user._id}`, class=(page==='profile'?'active':'')) Profile
+            a(href="/logout") Logout

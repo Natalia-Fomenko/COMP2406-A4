@@ -1,0 +1,30 @@
+extends layout
+
+block content
+    h2 Order Form
+    section#dropdownBlock
+        label.form-label(for="dropdown")
+            strong Select a streaming service:
+        select#dropdown
+            option(value="") -- Select a service --
+            each service in basicServices
+                option(value=service.id)= service.name
+
+    section#serviceInfo
+    section#genreBar
+
+    table
+        tr
+            td.column60#movieInfo
+                h2#movieHeader Movies
+                ul#movieList
+
+            td.column40#orderInfo
+                h2 Current Order
+                ul#orderList
+                div#orderSummary
+
+    script.
+        const basicServices = !{JSON.stringify(basicServices)}
+
+    script(src="/orderPage.js")

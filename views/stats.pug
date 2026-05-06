@@ -1,0 +1,32 @@
+extends layout
+
+block content
+    h2 Statistics
+
+    p
+        | This page displays sales statistics for each streaming service
+        | based on all orders stored in the database.
+
+    p
+        | Statistics update automatically as orders are placed.
+
+    section#statsContainer
+        if !stats || stats.length === 0
+            p No statistics available yet.
+        else
+            table
+                thead
+                    tr
+                        th Service
+                        th Total Movies
+                        th Total Revenue
+                        th Average Order
+                        th Most Popular Movie
+                tbody
+                    each service in stats
+                        tr
+                            td= service.name
+                            td= service.totalMovies
+                            td $#{(service.totalRevenue || 0).toFixed(2)}
+                            td $#{(service.avgOrder || 0).toFixed(2)}
+                            td= service.mostFreqMovie || 'N/A'

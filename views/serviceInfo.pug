@@ -1,0 +1,90 @@
+extends layout
+
+block content
+    h2= service.name
+
+    if user.admin
+        form.section
+            div
+                h3 Edit Service
+
+                .form-group
+                    label(for="name") Service Name
+                    input#name(type="text", value=service.name)
+
+                .form-group
+                    label(for="fee") Service Fee ($)
+                    input#fee(type="number", step="0.01", min="0", value=service.serviceFee)
+
+                .form-group
+                    label(for="min") Minimum Order ($)
+                    input#min(type="number", step="0.01", min="0", value=service.minOrder)
+
+                button#saveChangesButton(type="button", data-service-id=service.id) Save Changes
+
+            div
+                h3 Add Genre
+
+                .form-group
+                    label(for="genreName") Genre Name
+                    input#genreName(type="text")
+
+                button#addGenreButton(type="button", data-service-id=service.id) Add Genre
+
+            div
+                h3 Add Movie
+
+                .form-group
+                    label(for="genreSelect") Select Genre
+                    select#genreSelect
+                        each g in Object.keys(service.genres || {})
+                            option(value=g)= g
+
+                .form-group
+                    label(for="title") Title
+                    input#title(type="text")
+
+                .form-group
+                    label(for="desc") Description
+                    input#desc(type="text")
+
+                .form-group
+                    label(for="year") Year
+                    input#year(type="number", min="1880")
+
+                .form-group
+                    label(for="price") Price ($)
+                    input#price(type="number", step="0.01", min="0")
+
+                button#addMovieButton(type="button", data-service-id=service.id) Add Movie
+    else
+        .section
+            p Service Fee: $#{Number(service.serviceFee).toFixed(2)}
+            p Minimum Order: $#{Number(service.minOrder).toFixed(2)}
+
+    each genre in Object.keys(service.genres || {})
+        .genre-group
+            h4 #{genre} Movies
+            ul.movieList
+                if service.genres[genre].length === 0
+                    li
+                        div.movieInfo
+                            p.meta No movies available in this genre.
+                else
+                    each movie in service.genres[genre]
+                        li
+                            div.movieInfo
+                                p.meta ID: #{movie.id}
+                                p.meta Title: #{movie.title}
+                                p.meta Description: #{movie.description}
+                                p.meta Year: #{movie.year}
+                                p.meta Price: $#{Number(movie.price).toFixed(2)}
+                            if user.admin
+                                img.delete-movie-button(
+                                    src="/images/remove.svg",
+                                    alt="Delete movie",
+                                    data-service-id=service.id,
+                                    data-movie-id=movie.id
+                                )
+
+    script(src="/adminServices.js")

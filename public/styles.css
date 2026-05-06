@@ -1,0 +1,623 @@
+/* ======================
+GLOBAL LAYOUT
+====================== */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f2f4f7;
+    color: #222;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+section {
+    margin-bottom: 20px;
+    border-radius: 6px;
+}
+
+/* ======================
+TYPOGRAPHY
+====================== */
+h1 {
+    font-size: 2em;
+}
+
+h2 {
+    font-size: 1.4em;
+    margin-bottom: 10px;
+}
+
+main p,
+#dropdownBlock p {
+    max-width: 800px;
+    font-size: 1.1em;
+    margin-bottom: 12px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 1.1em;
+}
+
+.form-label strong {
+    font-weight: bold;
+}
+
+/* ======================
+HEADER
+====================== */
+header {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0 0 10px 0;
+}
+
+header nav {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+header nav a {
+    text-decoration: none;
+    color: #222;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+header nav a.active {
+    color: #0055ff;
+    text-decoration: underline;
+}
+
+.logo {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 8px;
+}
+
+/* ======================
+BANNER
+====================== */
+.banner {
+    width: 100%;
+    max-height: 280px;
+    object-fit: cover;
+    display: block;
+    margin: 20px auto 0;
+    border-radius: 8px;
+    background-color: #f2f4f7;
+}
+
+/* ======================
+FORMS
+====================== */
+input,
+select {
+    display: block;
+    margin: 0 0 15px 0;
+    padding: 6px;
+    width: 250px;
+    max-width: 100%;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+button {
+    margin: 5px 5px 5px 0;
+    padding: 6px 12px;
+    cursor: pointer;
+    border: 1px solid #aaa;
+    background-color: #eee;
+    border-radius: 4px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+button:hover {
+    background-color: #0055ff;
+    color: #ffffff;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 10px;
+}
+
+.form-group label {
+    font-weight: bold;
+    margin-bottom: 4px;
+    color: #444;
+}
+
+/* ======================
+TABLES
+====================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    border-radius: 6px;
+}
+
+table th,
+table td {
+    padding: 10px;
+    border: 1px solid #ddd;
+}
+
+table tr:hover {
+    background-color: #f5f5f5;
+}
+
+.column60 {
+    width: 60%;
+    vertical-align: top;
+    padding: 15px;
+}
+
+.column40 {
+    width: 40%;
+    vertical-align: top;
+    padding: 15px;
+    border-left: 2px solid #ddd;
+}
+
+/* ======================
+COMMON WHITE PANELS
+====================== */
+#serviceInfo,
+main section,
+#profileContainer,
+.order {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+#serviceInfo,
+main section {
+    padding: 15px;
+}
+
+#profileContainer {
+    padding: 20px;
+    max-width: 600px;
+}
+
+.order {
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+/* ======================
+SERVICE INFO (ORDER PAGE)
+====================== */
+#serviceInfo {
+    margin-bottom: 10px;
+}
+
+#serviceInfo h2 {
+    margin-top: 0;
+}
+
+#serviceInfo p {
+    font-size: 1em;
+    margin: 5px 0;
+}
+
+/* ======================
+GENRE BUTTONS
+====================== */
+#genreBar {
+    margin: 0 0 15px 0;
+}
+
+#genreBar div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 5px;
+}
+
+#genreBar button {
+    padding: 6px 10px;
+    font-size: 0.95em;
+    margin-top: 0;
+}
+
+/* ======================
+ORDER PAGE LISTS
+====================== */
+#movieList,
+#orderList,
+.movieList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#movieList li,
+.movieList li {
+    border-bottom: 1px solid #ddd;
+    padding: 12px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+#orderList li {
+    border-bottom: 1px solid #ddd;
+    padding: 10px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+#movieList li:last-child,
+#orderList li:last-child,
+.movieList li:last-child {
+    border-bottom: none;
+}
+
+#movieList p,
+.movieInfo p {
+    line-height: 1.6;
+    margin: 0;
+}
+
+#movieList img,
+#orderList img,
+.movieList img {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* ======================
+ORDER SUMMARY
+====================== */
+#orderSummary {
+    margin-top: 15px;
+    padding-top: 10px;
+}
+
+#orderSummary:not(:empty) {
+    border-top: 2px solid #ddd;
+}
+
+#orderSummary p {
+    margin: 5px 0;
+    font-size: 1em;
+}
+
+#orderSummary strong {
+    font-size: 1.1em;
+}
+
+#orderSummary button {
+    margin-top: 10px;
+    padding: 8px 14px;
+    font-size: 1em;
+}
+
+.warning {
+    color: #cc0000;
+}
+
+/* ======================
+ADMIN - SERVICES PAGE
+====================== */
+#newServiceName {
+    padding: 8px;
+    font-size: 14px;
+    margin-right: 10px;
+}
+
+#serviceList {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+#serviceList li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+#serviceList li:last-child {
+    border-bottom: none;
+}
+
+#serviceList li:hover {
+    background-color: #f9f9f9;
+}
+
+#serviceList a {
+    text-decoration: none;
+    font-weight: bold;
+    color: #222;
+}
+
+#serviceList img {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+/* ======================
+SERVICE DETAILS PAGE
+====================== */
+main section h3 {
+    margin-top: 0;
+}
+
+main section button {
+    margin-bottom: 10px;
+}
+
+main section ul {
+    list-style: none;
+    padding: 0;
+}
+
+main section li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+    padding: 8px 0;
+}
+
+main section li img {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+/* ======================
+MOVIE DETAILS BLOCKS
+====================== */
+.movieInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.movieInfo strong {
+    font-size: 1.05em;
+    font-weight: normal;
+}
+
+.movieInfo .title {
+    font-size: 1.1em;
+    margin-bottom: 2px;
+}
+
+.movieInfo .title,
+.movieInfo .description,
+.movieInfo .meta {
+    color: #222;
+}
+
+/* ======================
+GENRE HEADINGS
+====================== */
+main h4 {
+    font-size: 1.3em;
+    margin-top: 20px;
+    margin-bottom: 8px;
+    color: #222;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 4px;
+}
+
+/* ======================
+STATS PAGE
+====================== */
+#statsContainer table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    border-radius: 6px;
+}
+
+#statsContainer th,
+#statsContainer td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+}
+
+#statsContainer th {
+    background-color: #f0f0f0;
+    font-weight: bold;
+}
+
+#statsContainer tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+/* ======================
+USERS PAGE
+====================== */
+#userList {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+#userList li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    margin-bottom: 8px;
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+#userList li:hover {
+    background-color: #f9f9f9;
+}
+
+#userList a {
+    text-decoration: none;
+    font-weight: bold;
+    color: #222;
+}
+
+#userList img {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.privateUser {
+    opacity: 0.5;
+}
+
+.private-label {
+    cursor: not-allowed;
+}
+
+/* ======================
+PROFILE PAGE
+====================== */
+#profileContainer input[type="text"],
+#profileContainer input[type="password"] {
+    width: 100%;
+    max-width: 100%;
+}
+
+#profileContainer button {
+    margin-top: 10px;
+}
+
+#profileForm label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#profileForm input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+}
+
+/* ======================
+PROFILE ORDERS TABLE
+====================== */
+#profileOrders table {
+    margin-top: 20px;
+}
+
+#profileOrders th,
+#profileOrders td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}
+
+/* ======================
+PROFILE ORDER HISTORY
+====================== */
+.order p {
+    margin: 5px 0;
+    font-size: 0.95em;
+}
+
+.order p:first-child {
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.order p:last-of-type {
+    font-weight: bold;
+}
+
+.order ul {
+    margin: 6px 0 10px 15px;
+    padding: 0;
+}
+
+.order ul:first-of-type {
+    border-left: 3px solid #eee;
+    padding-left: 10px;
+}
+
+.order li {
+    margin-bottom: 4px;
+    font-size: 0.95em;
+    display: flex;
+    justify-content: space-between;
+}
+
+.order strong {
+    font-weight: bold;
+}
+
+.order p + ul {
+    margin-top: 5px;
+}
+
+.order:hover {
+    background-color: #f9f9f9;
+}
+
+.checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.checkbox-row label {
+    margin: 0;
+}
+
+.checkbox-row input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+}
+
+/* ======================
+RESPONSIVE
+====================== */
+@media (max-width: 800px) {
+    table,
+    tr,
+    td {
+        display: block;
+        width: 100%;
+    }
+
+    .column40 {
+        border-left: none;
+        border-top: 2px solid #ddd;
+    }
+
+    .banner {
+        max-height: 180px;
+    }
+}

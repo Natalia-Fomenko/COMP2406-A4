@@ -1,0 +1,55 @@
+extends layout
+
+block content
+
+    h2 #{isOwner ? "My Profile" : `Viewing ${profile.username}'s Profile`}
+
+    if isOwner || isAdmin
+        form#profileForm(data-is-owner=isOwner data-is-admin=isAdmin)
+            label(for="username") Username:
+            input#username(type="text", name="username", value=profile.username, required)
+
+            label(for="password") Password:
+            input#password(type="password", name="password", value=displayPassword, required)
+
+            label(for="confirmPassword") Confirm Password:
+            input#confirmPassword(type="password", name="confirmPassword", value=displayPassword, required)
+
+            label
+                input(type="checkbox", name="privacy", checked=profile.privacy)
+                |  Private
+
+            p Privacy is currently #{profile.privacy ? "on" : "off"}
+
+            button(type="submit") Save Changes
+
+    h3 Order History
+
+    if orders.length === 0
+        p No past orders.
+    else
+        each order in orders
+            div.order
+                p
+                    strong Order ID:
+                    |  #{order._id}
+
+                p
+                    strong Fees:
+                ul
+                    each fee in Object.keys(order.fees || {})
+                        li #{fee}: $#{Number(order.fees[fee] || 0).toFixed(2)}
+
+                p Subtotal: $#{Number(order.subtotal || 0).toFixed(2)}
+                p Tax: $#{Number(order.tax || 0).toFixed(2)}
+                p Total: $#{Number(order.total || 0).toFixed(2)}
+
+                p
+                    strong Movies:
+                ul
+                    each service in Object.keys(order.movies || {})
+                        each movie in order.movies[service]
+                            li ID: #{movie.id} - #{movie.title} (#{movie.year})
+
+    if isOwner || isAdmin
+        script(src="/profile.js")

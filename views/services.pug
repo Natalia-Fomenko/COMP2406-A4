@@ -1,0 +1,21 @@
+extends layout
+
+block content
+    h2 Streaming Services (Admin)
+    
+    .section
+        label(for="newServiceName") New Service Name
+        input#newServiceName(type="text", placeholder="Enter new service name")
+        button#addServiceButton(type="button") Add Service
+
+    ul#serviceList
+        each service in services
+            li
+                a(href=`/services/${service.id}`)= service.name
+                img.delete-service-button(
+                    src="/images/remove.svg",
+                    alt="Delete service",
+                    data-service-id=service.id
+                )
+
+    script(src="/adminServices.js")

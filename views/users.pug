@@ -1,0 +1,19 @@
+extends layout
+
+block content
+    h2 User Directory
+
+    if users.length === 0
+        p No users found.
+
+    ul#userList
+        each u in users
+            li
+                if !u.privacy
+                    a(href=`/users/${u.id}`)= u.username
+                else
+                    span.private-label.privateUser= u.username + " (Private)"
+
+                img.delete-btn(src="/images/remove.svg", data-id=u.id, alt="Delete")
+
+    script(src="/users.js")

@@ -1,0 +1,13 @@
+extends layout
+
+block content
+    if user
+        h2 Welcome #{user.username}
+    else
+        h2 Welcome to the Weekend Movie Planner!
+
+    p
+        | Plan your perfect movie weekend by browsing streaming services,
+        | selecting movies, and placing your order all in one place.
+
+    img.banner(src="/images/banner.png", alt="Movie night banner")
